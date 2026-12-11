@@ -108,4 +108,3 @@ IDENTIFICATION DIVISION.
            END-IF
 
            WRITE REG-SALIDA.
-           
