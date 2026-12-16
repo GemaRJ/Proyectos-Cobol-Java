@@ -66,9 +66,35 @@ ORD002;ES0114842038;VENTA;-5.00;104.25
 ```
 
 ### Salida (`data/ordenes_salida.txt`)
-En el proceso batch valido cada registro de forma independiente sin detener la ejecución ante datos inválidos, devolviendo el importe calculado o el estado del error:
+En el proceso batch valido cada registro de forma independiente sin detener la ejecución ante datos inválidos. Cada línea de entrada genera siempre una línea de salida, con este esquema:
 
 ```text
-ORD001;ES0114842038;COMPRA;12.50;104.25;1303.13;OK;CALCULADO
-ORD002;ES0114842038;VENTA;-5.00;104.25;0.00;ERROR;DATOS_INVALIDOS
+ID_ORDEN;CODIGO_FONDO;TIPO_OPERACION;IMPORTE;ESTADO;DETALLE
 ```
+
+Ejemplo:
+
+```text
+ORD001;ES0114842038;COMPRA;1303.13;OK;CALCULADO
+ORD002;ES0114842038;VENTA;0.00;ERROR;DATOS_INVALIDOS
+```
+
+## Validaciones
+
+| Caso | Estado;Detalle |
+|---|---|
+| Participaciones o valor liquidativo <= 0 (incluye negativos) | `ERROR;DATOS_INVALIDOS` |
+| Operación distinta de `COMPRA` / `VENTA` | `ERROR;OPERACION_NO_VALIDA` |
+| Número no válido (`abc`, `1,5`) | `ERROR;NUMERO_NO_VALIDO` |
+| Más de 6 decimales | `ERROR;PRECISION_EXCEDIDA` |
+| Más de 9 dígitos enteros | `ERROR;NUMERO_FUERA_DE_RANGO` |
+| Importe que no cabe en el campo de salida | `ERROR;IMPORTE_FUERA_DE_RANGO` |
+| Faltan o sobran campos | `ERROR;CAMPOS_INCOMPLETOS` |
+
+## Decisiones técnicas
+
+* Participaciones y valor liquidativo son `PIC S9(9)V9(6)`: con signo (sin la `S`, `NUMVAL` perdía el negativo al guardarse) y con 6 decimales, porque los fondos suelen operar con más de 2.
+* Si un número perdería decimales al guardarse, se rechaza en lugar de truncarlo en silencio.
+* El importe se redondea a 2 decimales con `COMPUTE ... ROUNDED` y se controla el desbordamiento con `ON SIZE ERROR`.
+* En Java uso `BigDecimal` en lugar de `double` para no perder precisión al escribir el fichero.
+
