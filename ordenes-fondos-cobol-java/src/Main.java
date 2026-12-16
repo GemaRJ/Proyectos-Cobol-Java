@@ -15,10 +15,11 @@ public class Main {
                 new OrdenFondo("ORD002", "FONDO-EUR-02", "VENTA", new BigDecimal("5.00"), new BigDecimal("35.40")),
                 new OrdenFondo("ORD003", "FONDO-INT-01", "COMPRA", new BigDecimal("0.00"), new BigDecimal("20.00")),
 
-                // Añado 3 casos límite para probar negativos, una operación no permitida y más de 2 decimales
+                // Añado 4 casos límite: negativos, operación no permitida, decimales de más (se conservan hasta 6) y desbordamiento.
                 new OrdenFondo("ORD004", "FONDO-EUR-02", "VENTA", new BigDecimal("-5.00"), new BigDecimal("35.40")),
                 new OrdenFondo("ORD005", "FONDO-INT-01", "TRASPASO", new BigDecimal("10.00"), new BigDecimal("20.00")),
-                new OrdenFondo("ORD006", "FONDO-INT-01", "COMPRA", new BigDecimal("12.3456"), new BigDecimal("20.00"))
+                new OrdenFondo("ORD006", "FONDO-INT-01", "COMPRA", new BigDecimal("12.3456"), new BigDecimal("20.00")),
+                new OrdenFondo("ORD007", "FONDO-INT-01", "COMPRA", new BigDecimal("999999999"), new BigDecimal("999999999"))
         );
 
         // Lanzo el gestor indicando la ruta de mi ejecutable compilado de COBOL

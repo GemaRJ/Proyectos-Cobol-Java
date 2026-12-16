@@ -62,7 +62,7 @@
       *----------------------------------------------------------------*
       * 4. PROCEDURE DIVISIÓN: aquí va toda la lógica ejecutable.      *
       *    Abro los ficheros comprobando que no fallen, recorro cada   *
-      *    línea de entrada, válido formato, signo, rango y precisión  *
+      *    línea de entrada, valido formato, signo, rango y precisión  *
       *    y escribo siempre una línea de resultado en la salida.      *
       *----------------------------------------------------------------*
        PROCEDURE DIVISION.
