@@ -1,21 +1,28 @@
 package model;
 
+import java.math.BigDecimal;
+
+// Uso BigDecimal en lugar de double para no perder decimales antes de pasárselos a COBOL
 public class OrdenFondo {
-    private  String idOrden;
+    private String idOrden;
     private String codigoFondo;
     private String tipoOperacion;
-    private double participaciones;
-    private  double valorLiquidativo;
+    private BigDecimal participaciones;
+    private BigDecimal valorLiquidativo;
 
-    public OrdenFondo(String idOrden, String codigoFondo, String tipoOperacion, double participaciones, double valorLiquidativo) {
+    public OrdenFondo(String idOrden, String codigoFondo, String tipoOperacion,
+                      BigDecimal participaciones, BigDecimal valorLiquidativo) {
         this.idOrden = idOrden;
         this.codigoFondo = codigoFondo;
         this.tipoOperacion = tipoOperacion;
         this.participaciones = participaciones;
         this.valorLiquidativo = valorLiquidativo;
     }
+
+    // Mantengo el constructor vacío por si necesito crear el objeto antes de rellenarlo
     public OrdenFondo() {
     }
+
     public String getIdOrden() {
         return idOrden;
     }
@@ -32,19 +39,19 @@ public class OrdenFondo {
         this.codigoFondo = codigoFondo;
     }
 
-    public double getParticipaciones() {
+    public BigDecimal getParticipaciones() {
         return participaciones;
     }
 
-    public void setParticipaciones(double participaciones) {
+    public void setParticipaciones(BigDecimal participaciones) {
         this.participaciones = participaciones;
     }
 
-    public double getValorLiquidativo() {
+    public BigDecimal getValorLiquidativo() {
         return valorLiquidativo;
     }
 
-    public void setValorLiquidativo(double valorLiquidativo) {
+    public void setValorLiquidativo(BigDecimal valorLiquidativo) {
         this.valorLiquidativo = valorLiquidativo;
     }
 
