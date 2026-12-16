@@ -1,15 +1,15 @@
       * Mi proceso batch para validar y calcular ordenes de fondos
       *----------------------------------------------------------------*
-      * 1. IDENTIFICATION DIVISION: identifico el nombre del programa  *
-      *    ante el compilador y el entorno de ejecucion.               *
+      * 1. IDENTIFICATION DIVISIÓN: identifico el nombre del programa  *
+      *    ante el compilador y el entorno de ejecución.               *
       *----------------------------------------------------------------*
        IDENTIFICATION DIVISION.
        PROGRAM-ID. CALCULO-FONDOS.
 
       *----------------------------------------------------------------*
       * 2. ENVIRONMENT DIVISION: configuro la entrada y salida de      *
-      *    datos enlazando los ficheros logicos de COBOL con los       *
-      *    archivos fisicos (.txt), indicando que se leen linea a      *
+      *    datos enlazando los ficheros lógicos de COBOL con los       *
+      *    archivos físicos (.txt), indicando que se leen linea a      *
       *    linea y asociando una variable FILE STATUS a cada uno.      *
       *----------------------------------------------------------------*
        ENVIRONMENT DIVISION.
@@ -23,11 +23,11 @@
                FILE STATUS IS WS-FS-SAL.
 
       *----------------------------------------------------------------*
-      * 3. DATA DIVISION: defino toda la memoria del programa en dos   *
+      * 3. DATA DIVISIÓN: defino toda la memoria del programa en dos   *
       *    secciones:                                                  *
       *    - FILE SECTION: estructura de los registros de cada fichero.*
       *    - WORKING-STORAGE SECTION: mis variables internas de        *
-      *      control, campos de texto y variables numericas.           *
+      *      control, campos de texto y variables numéricas.           *
       *----------------------------------------------------------------*
        DATA DIVISION.
        FILE SECTION.
@@ -60,14 +60,14 @@
        01  WS-IMPORTE-EDIT      PIC Z(11)9.99.
 
       *----------------------------------------------------------------*
-      * 4. PROCEDURE DIVISION: aqui va toda la logica ejecutable.      *
+      * 4. PROCEDURE DIVISIÓN: aquí va toda la lógica ejecutable.      *
       *    Abro los ficheros comprobando que no fallen, recorro cada   *
-      *    linea de entrada, valido formato, signo, rango y precision  *
-      *    y escribo siempre una linea de resultado en la salida.      *
+      *    línea de entrada, válido formato, signo, rango y precisión  *
+      *    y escribo siempre una línea de resultado en la salida.      *
       *----------------------------------------------------------------*
        PROCEDURE DIVISION.
        INICIO.
-      * Si falla al abrir algun fichero devuelvo 1 a Java
+      * Si falla al abrir algún fichero devuelvo 1 a Java
            OPEN INPUT ARCH-ENTRADA
            IF WS-FS-ENT NOT = "00"
                DISPLAY "Error abriendo entrada. Status: " WS-FS-ENT
@@ -132,7 +132,7 @@
                EXIT PARAGRAPH
            END-IF
 
-      * Verifico que sean numeros validos antes de convertir
+      * Verifico que sean números validos antes de convertir
            IF FUNCTION TEST-NUMVAL(FUNCTION TRIM(WS-PART-TXT)) NOT = 0
               OR FUNCTION TEST-NUMVAL(FUNCTION TRIM(WS-VL-TXT)) NOT = 0
                PERFORM ARMAR-ERROR-NUMERO
@@ -140,7 +140,7 @@
                EXIT PARAGRAPH
            END-IF
 
-      * Controlo que no pasen de 9 digitos enteros
+      * Controlo que no pasen de 9 dígitos enteros
            IF FUNCTION ABS(FUNCTION NUMVAL(FUNCTION TRIM(WS-PART-TXT)))
               >= 1000000000
            OR FUNCTION ABS(FUNCTION NUMVAL(FUNCTION TRIM(WS-VL-TXT)))
@@ -200,7 +200,7 @@
 
            WRITE REG-SALIDA.
 
-      * Parrafos auxiliares para montar las lineas de error
+      * Párrafos auxiliares para montar las lineas de error
        ARMAR-ERROR-CAMPOS.
            STRING FUNCTION TRIM(WS-ID-ORDEN) ";"
                   FUNCTION TRIM(WS-COD-FONDO) ";"
