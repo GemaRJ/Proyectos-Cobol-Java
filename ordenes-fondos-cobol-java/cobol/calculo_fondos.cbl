@@ -50,6 +50,7 @@
        01  WS-TIPO-OP           PIC X(15).
        01  WS-PART-TXT          PIC X(25).
        01  WS-VL-TXT            PIC X(25).
+       01  WS-EXTRA-TXT         PIC X(25).
 
       * Pongo la S para no perder negativos y amplio a 6 decimales;
       * el importe final lo dejo redondeado a 2 decimales
@@ -61,7 +62,7 @@
       *----------------------------------------------------------------*
       * 4. PROCEDURE DIVISION: aqui va toda la logica ejecutable.      *
       *    Abro los ficheros comprobando que no fallen, recorro cada   *
-      *    linea del entrada, valido formato, signo, rango y precision *
+      *    linea de entrada, valido formato, signo, rango y precision  *
       *    y escribo siempre una linea de resultado en la salida.      *
       *----------------------------------------------------------------*
        PROCEDURE DIVISION.
@@ -84,7 +85,7 @@
 
       * Leo el fichero secuencial hasta llegar al final
            PERFORM UNTIL WS-FIN = "S"
-               READ ARCH-ENTRADA INTO REG-ENTRADA
+               READ ARCH-ENTRADA
                    AT END
                        MOVE "S" TO WS-FIN
                    NOT AT END
@@ -100,16 +101,18 @@
 
        PROCESAR-LINEA.
            MOVE SPACES TO WS-ID-ORDEN WS-COD-FONDO WS-TIPO-OP
-                          WS-PART-TXT WS-VL-TXT REG-SALIDA
+                          WS-PART-TXT WS-VL-TXT WS-EXTRA-TXT
+                          REG-SALIDA
            MOVE 0 TO WS-PART WS-VL WS-IMPORTE WS-CAMPOS-CONT
 
-      * Separo los 5 campos de la linea delimitada por ;
+      * Separo los 5 campos (un sexto receptor detecta campos de mas)
            UNSTRING FUNCTION TRIM(REG-ENTRADA) DELIMITED BY ";"
                INTO WS-ID-ORDEN
                     WS-COD-FONDO
                     WS-TIPO-OP
                     WS-PART-TXT
                     WS-VL-TXT
+                    WS-EXTRA-TXT
                TALLYING IN WS-CAMPOS-CONT
            END-UNSTRING
 
@@ -118,6 +121,7 @@
 
       * Compruebo que vengan los 5 campos obligatorios
            IF WS-CAMPOS-CONT NOT = 5
+              OR WS-EXTRA-TXT NOT = SPACES
               OR FUNCTION TRIM(WS-ID-ORDEN) = SPACES
               OR FUNCTION TRIM(WS-COD-FONDO) = SPACES
               OR FUNCTION TRIM(WS-TIPO-OP) = SPACES
@@ -180,14 +184,18 @@
                    END-STRING
                WHEN OTHER
                    COMPUTE WS-IMPORTE ROUNDED = WS-PART * WS-VL
-                   MOVE WS-IMPORTE TO WS-IMPORTE-EDIT
-                   STRING FUNCTION TRIM(WS-ID-ORDEN) ";"
-                          FUNCTION TRIM(WS-COD-FONDO) ";"
-                          FUNCTION TRIM(WS-TIPO-OP) ";"
-                          FUNCTION TRIM(WS-IMPORTE-EDIT) ";"
-                          "OK;CALCULADO"
-                          DELIMITED BY SIZE INTO REG-SALIDA
-                   END-STRING
+                       ON SIZE ERROR
+                           PERFORM ARMAR-ERROR-IMPORTE
+                       NOT ON SIZE ERROR
+                           MOVE WS-IMPORTE TO WS-IMPORTE-EDIT
+                           STRING FUNCTION TRIM(WS-ID-ORDEN) ";"
+                                  FUNCTION TRIM(WS-COD-FONDO) ";"
+                                  FUNCTION TRIM(WS-TIPO-OP) ";"
+                                  FUNCTION TRIM(WS-IMPORTE-EDIT) ";"
+                                  "OK;CALCULADO"
+                                  DELIMITED BY SIZE INTO REG-SALIDA
+                           END-STRING
+                   END-COMPUTE
            END-EVALUATE
 
            WRITE REG-SALIDA.
@@ -222,5 +230,13 @@
                   FUNCTION TRIM(WS-COD-FONDO) ";"
                   FUNCTION TRIM(WS-TIPO-OP) ";"
                   "0.00;ERROR;PRECISION_EXCEDIDA"
+                  DELIMITED BY SIZE INTO REG-SALIDA
+           END-STRING.
+
+       ARMAR-ERROR-IMPORTE.
+           STRING FUNCTION TRIM(WS-ID-ORDEN) ";"
+                  FUNCTION TRIM(WS-COD-FONDO) ";"
+                  FUNCTION TRIM(WS-TIPO-OP) ";"
+                  "0.00;ERROR;IMPORTE_FUERA_DE_RANGO"
                   DELIMITED BY SIZE INTO REG-SALIDA
            END-STRING.
