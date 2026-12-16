@@ -4,11 +4,11 @@ En este repositorio integro una aplicación **Java** con un programa **COBOL** (
 
 ## Qué he construido y cómo se organiza
 
-* `ordenes-fondos-cobol-java/src/Main.java`: punto de entrada donde preparo una lista de órdenes de ejemplo y lanzo el procesamiento.
+* `ordenes-fondos-cobol-java/src/Main.java`: punto de entrada donde preparo una lista de órdenes de ejemplo, incluidos casos límite (negativos, operación no permitida, decimales de más y desbordamiento), y lanzo el procesamiento.
 * `ordenes-fondos-cobol-java/src/model/OrdenFondo.java`: modelo con los datos de cada orden (`idOrden`, `codigoFondo`, `tipoOperacion`, `participaciones`, `valorLiquidativo`).
 * `ordenes-fondos-cobol-java/src/util/FormateadorArchivo.java`: clase encargada de escribir el fichero de órdenes en formato `;` y leer las líneas generadas.
 * `ordenes-fondos-cobol-java/src/service/GestorFondosCobol.java`: crea la carpeta `data/`, escribe la entrada, añade `GNUCOBOL_BIN` al `PATH` del proceso y ejecuta el binario COBOL mediante `ProcessBuilder`.
-* `ordenes-fondos-cobol-java/cobol/calculo_fondos.cbl`: programa COBOL que lee `data/ordenes_entrada.txt`, comprueba que la operación y los valores numéricos sean válidos, calcula el importe redondeado (`COMPUTE ... ROUNDED`) y escribe `data/ordenes_salida.txt`.
+* `ordenes-fondos-cobol-java/cobol/calculo_fondos.cbl`: programa COBOL que lee `data/ordenes_entrada.txt`, valida el formato, el signo, el rango y la precisión de los datos, calcula el importe redondeado (`COMPUTE ... ROUNDED`) y escribe `data/ordenes_salida.txt`.
 
 ## Requisitos
 
